@@ -1,0 +1,31 @@
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS GetAllApplicationsByHR $$
+
+CREATE PROCEDURE GetAllApplicationsByHR(IN p_hr_id INT)
+BEGIN
+    SELECT 
+        a.application_id, 
+        u.first_name, 
+        u.last_name, 
+        j.job_title, 
+        a.status, 
+        a.resume_url, 
+        a.cover_letter, 
+        a.applied_at,
+        (SELECT COUNT(*) FROM applications a2 JOIN job_postings j2 ON a2.job_id = j2.id 
+         WHERE j2.hr_id = p_hr_id AND a2.status = 'Pending') as pending_count,
+        (SELECT COUNT(*) FROM applications a2 JOIN job_postings j2 ON a2.job_id = j2.id 
+         WHERE j2.hr_id = p_hr_id AND a2.status = 'Selected') as selected_count,
+        (SELECT COUNT(*) FROM applications a2 JOIN job_postings j2 ON a2.job_id = j2.id 
+         WHERE j2.hr_id = p_hr_id AND a2.status = 'Rejected') as rejected_count,
+        (SELECT COUNT(*) FROM applications a2 JOIN job_postings j2 ON a2.job_id = j2.id 
+         WHERE j2.hr_id = p_hr_id) as total_count
+    FROM applications a
+    JOIN users u ON a.student_id = u.id
+    JOIN job_postings j ON a.job_id = j.id
+    WHERE j.hr_id = p_hr_id
+    ORDER BY a.applied_at DESC;
+END $$
+
+DELIMITER ;

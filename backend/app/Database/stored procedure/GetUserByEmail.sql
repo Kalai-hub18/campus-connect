@@ -1,0 +1,10 @@
+DELIMITER $$
+DROP PROCEDURE IF EXISTS GetUserByEmail $$
+CREATE PROCEDURE GetUserByEmail (
+    IN p_email VARCHAR(50)
+)
+BEGIN
+    SELECT * FROM users WHERE Email = p_email;
+END $$
+
+DELIMITER ; 

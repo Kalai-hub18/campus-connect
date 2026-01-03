@@ -1,0 +1,84 @@
+:root {
+  font-family: sans-serif;
+  /* padding: 3rem; */
+}
+
+.table-wrapper {
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+
+  &::after {
+    --shadow-size: 20px;
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 calc(var(--shadow-size) * -1) var(--shadow-size) calc(var(--shadow-size) * -1) rgb(0 0 0 / 0.35);
+    pointer-events: none;
+  }
+}
+
+.table-container {
+  max-height: 24rem;
+  overflow: auto;
+  height: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate; /* make border sticky */
+}
+
+th,
+td {
+  border: none;
+  padding: 1rem 2rem;
+  text-align: left;
+
+  &:last-of-type {
+    text-align: right;
+  }
+}
+
+th {
+  background-color: #d0f0ee;
+  color: #15928a;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  border-bottom: 2px solid #15928a;
+}
+
+tbody {
+  tr:nth-of-type(even) {
+    background-color: hsl(0 0 95);
+  }
+}
+
+.data-grid-container {
+  height: 500px; /* Adjust as needed */
+  width: 100%;
+  min-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 16px;
+}
+
+.MuiDataGrid-root {
+  height: 100%;
+  width: 100%;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+}
+.user{
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+}
+/* .job-description{
+  width: 100%;
+
+} */

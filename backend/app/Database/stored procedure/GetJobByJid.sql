@@ -1,0 +1,13 @@
+DELIMITER $$
+DROP PROCEDURE IF EXISTS GetJobBYJid $$
+CREATE PROCEDURE GetJobBYJid(
+    IN p_j_id INT
+)
+BEGIN 
+
+SELECT * FROM job_postings
+WHERE job_id=p_j_id;
+
+END $$
+
+DELIMITER ;
